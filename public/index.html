@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agendador do Instagram</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="in">
+  <h1>Agendador do Instagram</h1>
+  <div class="row" style="justify-content:space-between">
+    <div id="conta">Carregando…</div>
+    <div class="row" id="sessao" hidden>
+      <span id="quem"></span>
+      <button type="button" class="hd" id="bsair">Sair</button>
+    </div>
+  </div>
+</div></header>
+
+<!-- Login -->
+<section id="vlogin" class="centro" hidden>
+  <div class="box">
+    <h2 id="ltit">Entrar</h2>
+    <form id="flogin">
+      <label for="lemail">E-mail</label>
+      <input id="lemail" type="email" autocomplete="username" required>
+      <label for="lsenha">Senha</label>
+      <input id="lsenha" type="password" autocomplete="current-password" required minlength="10">
+      <div class="dica" id="ldica"></div>
+      <div class="row" style="margin-top:14px">
+        <button type="submit" id="blogin">Entrar</button>
+        <button type="button" class="sec" id="bmodo">Primeiro acesso: criar senha</button>
+      </div>
+      <div class="row" style="margin-top:8px"><button type="button" class="link" id="besqueci">Esqueci minha senha</button></div>
+    </form>
+    <div id="lmsg" class="dica" role="status"></div>
+  </div>
+</section>
+
+<!-- Nova senha (vindo do e-mail de recuperação) -->
+<section id="vnova" class="centro" hidden>
+  <div class="box">
+    <h2>Definir nova senha</h2>
+    <form id="fnova">
+      <label for="nsenha">Nova senha (mínimo 12 caracteres)</label>
+      <input id="nsenha" type="password" autocomplete="new-password" required minlength="12">
+      <div class="row" style="margin-top:14px"><button type="submit">Salvar senha</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- Painel -->
+<main id="vapp" hidden>
+  <div>
+    <section class="box">
+      <h2 id="ftit">Novo post</h2>
+      <form id="f">
+        <input type="hidden" id="pid">
+        <label for="tipo">Tipo</label>
+        <select id="tipo">
+          <option value="reels">Reels (vídeo)</option>
+          <option value="carrossel">Carrossel (2 a 10 mídias)</option>
+          <option value="imagem">Imagem única</option>
+        </select>
+        <div class="dica" id="dtipo"></div>
+        <label for="titulo">Nome interno</label>
+        <input id="titulo" placeholder="Ex.: Dia 1 – Frango cremoso em 15 min">
+        <label for="legenda">Legenda</label>
+        <textarea id="legenda"></textarea>
+        <div class="dica" id="cont">0 / 2200 caracteres · 0 / 30 hashtags</div>
+        <label for="quando">Data e hora da publicação</label>
+        <input id="quando" type="datetime-local">
+        <label for="arq">Mídias</label>
+        <input id="arq" type="file" multiple accept="image/*,video/mp4,video/quicktime">
+        <div class="dica">Imagens viram JPG automaticamente. A ordem dos arquivos é a ordem do carrossel. Em Reels, uma imagem junto do vídeo vira a capa.</div>
+        <div id="prev"></div>
+        <div id="midiasAtuais"></div>
+        <div class="row" style="margin-top:14px">
+          <button type="submit" id="bsalvar">Salvar como rascunho</button>
+          <button type="button" class="sec" id="blimpar">Limpar</button>
+        </div>
+        <div id="prog" class="dica"></div>
+      </form>
+    </section>
+    <details>
+      <summary>Conectar a conta do Instagram</summary>
+      <label for="tok">Token de acesso (gerado no painel da Meta)</label>
+      <input id="tok" type="password" autocomplete="off">
+      <div class="row" style="margin-top:8px"><button type="button" id="btok">Salvar e testar</button></div>
+      <div class="dica">O token vai direto para o servidor e nunca volta para o navegador. Ele é renovado sozinho todo dia.</div>
+    </details>
+    <details>
+      <summary>Trocar minha senha</summary>
+      <label for="tsenha">Nova senha (mínimo 12 caracteres)</label>
+      <input id="tsenha" type="password" autocomplete="new-password" minlength="12">
+      <div class="row" style="margin-top:8px"><button type="button" class="sec" id="btsenha">Salvar nova senha</button></div>
+    </details>
+  </div>
+  <div>
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Fila de publicação</h2>
+      <div class="row">
+        <button type="button" class="ok" id="baprovtodos">Aprovar todos os rascunhos prontos</button>
+        <button type="button" class="sec" id="batualizar">Atualizar</button>
+      </div>
+    </div>
+    <div class="dica">Só posts <b>aprovados</b> vão ao ar. Qualquer edição volta o post para rascunho. O sistema confere a fila a cada minuto.</div>
+    <div id="lista"><div class="vazio">Carregando…</div></div>
+  </div>
+</main>
+<div id="msg" role="status"></div>
+<script src="/supabase.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
