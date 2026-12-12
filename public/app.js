@@ -1,8 +1,8 @@
 {
-const SUPA_URL = "https://picmcmnchwbjprpekskj.supabase.co";
+const SUPA_URL = window.AGENDADOR_CONFIG.supabaseUrl;
 // Chave pública (publishable): pode ficar no navegador. As tabelas e o bucket não têm acesso público;
 // tudo passa pela função "painel", que exige login do e-mail autorizado.
-const SUPA_KEY = "sb_publishable_pl5J0FkdBamu5kbwqftBYA_RR6OKnGa";
+const SUPA_KEY = window.AGENDADOR_CONFIG.supabaseKey;
 const API = SUPA_URL + "/functions/v1/painel";
 const sb = supabase.createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" } });
 
