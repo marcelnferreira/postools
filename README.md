@@ -1,4 +1,6 @@
-# Agendador do Instagram
+# Postools
+
+**Agendador open source de posts do Instagram, feito pela Tools.**
 
 Painel gratuito para cadastrar, aprovar e agendar posts no Instagram (Reels, carrossel e imagem).
 Você monta a fila, aprova, e o sistema publica sozinho no horário, usando a API oficial do Instagram.
